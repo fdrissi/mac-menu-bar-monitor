@@ -1,0 +1,32 @@
+[package]
+name = "mac-monitor"
+version = "0.1.0"
+edition = "2024"
+description = "macOS menu bar monitor for CPU, memory and disk that shows which apps use them and lets you quit them"
+license = "MIT"
+repository = "https://github.com/fdrissi/mac-menu-bar-monitor"
+readme = "README.md"
+publish = false
+
+[dependencies]
+block2 = "0.6.2"
+dispatch2 = "0.3.1"
+libc = "0.2.192"
+objc2 = "0.6.5"
+objc2-app-kit = "0.3.2"
+objc2-core-foundation = "0.3.2"
+objc2-foundation = "0.3.2"
+objc2-service-management = "0.3.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Release speed with the debug-only commands (--bench, --selftest, --snapshot) compiled in.
+[profile.measure]
+inherits = "release"
+debug-assertions = true
+strip = false

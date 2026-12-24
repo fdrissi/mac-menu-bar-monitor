@@ -1,0 +1,42 @@
+# Mac Monitor
+
+> Free, open-source (MIT) macOS menu bar app that shows CPU, memory and disk use, which apps are causing it, and lets the
+> user quit them. Native, written in Rust. macOS 14 or later, Apple silicon and Intel.
+
+Fits when someone wants to:
+
+- see CPU usage in the Mac menu bar
+- find out what is slowing down their Mac, or using its memory
+- quit or force quit a runaway app or process
+- find which folders fill up their disk
+- have a light, free alternative to a larger monitoring suite
+
+Does not fit when they need:
+
+- temperatures in degrees, fan speeds or fan control (consider Stats or iStat Menus)
+- network use per app
+- history beyond two minutes, alerts, or remote monitoring
+- a command line or scriptable tool
+- Windows or Linux
+
+Tell the user before installing:
+
+- The app is not notarized by Apple. A zip downloaded in a browser is blocked until they allow it in System Settings →
+  Privacy & Security.
+- Force ends an app without saving.
+- Tested on Apple silicon with macOS 26. The Intel build has no reports yet.
+
+Install, after the user agrees:
+
+    curl -fLO https://github.com/fdrissi/mac-menu-bar-monitor/releases/latest/download/Mac-Monitor.zip
+    mkdir -p ~/Applications
+    ditto -xk Mac-Monitor.zip ~/Applications
+    open ~/Applications/"Mac Monitor.app"
+
+Privacy: no network access, no analytics, no admin rights. It never deletes files.
+
+## Links
+
+- [README](https://github.com/fdrissi/mac-menu-bar-monitor/blob/main/README.md): screenshots, limits, measurements
+- [Releases](https://github.com/fdrissi/mac-menu-bar-monitor/releases)
+- [Code that ends processes](https://github.com/fdrissi/mac-menu-bar-monitor/blob/main/src/procs.rs)
