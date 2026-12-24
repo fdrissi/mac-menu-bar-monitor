@@ -2,22 +2,34 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # For when GitHub has no free machine of the usual kind: build an existing tag on another one.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release
+        required: true
+      runner:
+        description: Machine to build on
+        default: macos-26
 permissions:
   contents: write
   id-token: write
   attestations: write
 jobs:
   release:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 20
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
       - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - run: cargo test --locked
       - run: ./build.sh --universal
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: dist/Mac-Monitor.zip
-      - run: gh release create "$GITHUB_REF_NAME" dist/Mac-Monitor.zip --title "$GITHUB_REF_NAME" --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - run: gh release create "$TAG" dist/Mac-Monitor.zip --verify-tag --title "$TAG" --generate-notes
